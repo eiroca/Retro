@@ -2,65 +2,46 @@
 
 Fonte: [Documentation hardware de developmento DAI](REFERENCE.md#documentation-hardware-de-developmento-dai)
 
-Compilate ab iste fontes, marcate ubi illo importa:
+## Indice
 
-- **RM**: le manual de referentia (PCRM.pdf), sectiones 1 a 5.
-- **FM**: le mappa de memoria del Manual del Firmware.
-- **ROM**: lo que le firmware V1.1 face, ab su codice fonte in `documents/reference/rom-source/`.
-- **SCH**: le schemas Indata, revision 7.1 (1982), e le contentos del PROMs de adresses, ambe ab le sito DAI de Bruno Vivien, listate
-  al fin.
+- [Memoria](#memoria)
+- [Dispositivos](#dispositivos)
+- [Interruptiones](#interruptiones)
+- [Claviero](#claviero)
+- [Schermo](#schermo)
+- [Sono e stereo](#sono-e-stereo)
+- [Palettas](#palettas)
+- [Cassetta](#cassetta)
+- [Hardware generic](#hardware-generic)
+- [Referentias](#referentias)
+- [Comparate con le sito francese](#comparate-con-le-sito-francese)
 
-Nihil hic esseva mesurate sur un machina. Ubi le fontes discorda, le texto lo indica.
+## Memoria 
 
-## Summario
+**Mappa de memoria**
+| Typo | Adresse | Contento |
+|---|---|---|
+| RAM | $0000-$003F | Punctos de entrata de interruption e RST, configurate per le ROM |
+| RAM | $0040-$02EB | Variabiles de systema, vide `include/system.inc` in le mesme loco |
+| RAM | $02EC-$xxxx | Heap, programma BASIC, tabula de symbolos, libere |
+| RAM | $xxxx-$BFFF | Schermo. $B350-$BFFF pro modo de texto 0|
+| ROM | $C000-$DFFF | ROM fixe |
+| ROM | $E000-$EFFF | 4 bancas ROM commutabile: 0, 1, 2 o 3 |
+| Dispositivo | $F000-$F7FF | ROM del X-bus, per exemplo SD-DOS. Scriber hic signala *overflow del pila* |
+| RAM | $F800-$F8FF | RAM static pro le pila |
+| Dispositivo | $F900-$FAFF | De reserva |
+| Dispositivo | $FB00-$FBFF | Dispositivos - chip mathematic (AMD 9511) |
+| Dispositivo | $FC00-$FCFF | Dispositivos - generator de sono (8253) |
+| Dispositivo | $FD00-$FDFF | Dispositivos - I/O discrete |
+| Dispositivo | $FE00-$FEFF | Dispositivos - porta parallel / bus DCE (8255) |
+| Dispositivo | $FF00-$FFFF | Dispositivos - TICC |
 
-| | |
-|---|---|
-| Processator | 8080A a 2 MHz |
-| RAM | 8K, 12K, 32K, 36K o 48K dynamic, plus 256 bytes static pro le pila |
-| ROM | 24K: 8K fixe, 16K in quatro bancas commutabile de 4K |
-| Mathematica | Soculo pro un AMD 9511, optional |
-| Schermo | Logica proprie, lege le RAM principal. PAL, SECAM, NTSC o monitor per modulo plug-in. 16 colores |
-| Sono | Intel 8253, tres oscillatores; generator de ruito; quatro controlos de volumine; stereo |
-| Temporisatores, interruptiones, serial, claviero | Un chip, nominate TICC (TMS 5501) |
-| Porta parallel | Intel 8255, exponite como le bus DCE |
-| Altere | Duo interfacies de cassetta con controlo de motor, duo palettas con tres controlos cata un |
 
-Tote le entrata e exito es mappate in memoria; le portas IN e OUT del 8080 non es usate pro ulle cosa intra le machina.
-
-## Diagramma de blocos
-
-    +--------+    +---------+    +-------------+    +---------+ 16 bits +---------+
-    | 8080A  |--->| address |--->| RAM address |--->|   RAM   |-------->|  video  |--> TV
-    |        |    | routing |    | multiplexer |<-+ |  A B C  |         | and     |
-    +--------+    +---------+    +-------------+  | +---------+         | chars   |
-        |           |     |                       +---------------------|         |
-        |        24K ROM  I/O select              video addresses       +---------+
-        |                 |
-    ====+=================+============== 8-bit data bus ========================
-          |        |         |         |          |          |          |
-        TICC     9511     cassettes  keyboard  paddles   8253+noise    8255
-        RS232    socket    1 and 2   via TICC            sound        DCE bus
-
-## Mappa de memoria (48K)
-
-| Adresse | Contento |
-|---|---|
-| $0000-$003F | Punctos de entrata de interruption e RST, configurate per le ROM |
-| $0040-$02EB | Variabiles de systema, vide `include/system.inc` in le mesme loco |
-| $02EC- | Heap, programma BASIC, tabula de symbolos, libere |
-| ab le alto verso basso usque a `screenBottom` | Schermo. $B350-$BFFF pro texto |
-| $C000-$DFFF | ROM fixe |
-| $E000-$EFFF | Banca ROM 0, 1, 2 o 3 |
-| $F000-$F7FF | Nihil intra le machina. ROM del X-bus, per exemplo SD-DOS. Scriber hic signala *overflow del pila* |
-| $F800-$F8FF | RAM static pro le pila |
-| $F900-$FAFF | De reserva |
-| $FB00-$FFFF | Dispositivos |
 
 Cata dispositivo decodifica solmente le byte superior de su adresse, e alicun bits basse. Assi $FFF3 es le mesme registro como $FF03, e
 $FE3E le mesme como $FE02. Le firmware usa $FFF0-$FFFD pro TICC, ubi RM da $FF00-$FF0D.
 
-### RAM principal
+### Adresses de RAM
 
 Il ha tres bancas, A, B e C, de 4K o 16K cata un.
 
@@ -75,7 +56,9 @@ Il ha tres bancas, A, B e C, de 4K o 16K cata un.
 B contine le adresses par e C le impares, assi le logica video pote leger 16 bits a un vice. A non pote esser monstrate. Le
 disposition es determinate per un PROM e un commutator. Le ROM trova le dimension testante un byte cata 4K (`FindTopOfMemory`).
 
-### Bancas ROM
+### Adresses de ROM
+
+#### Bancas ROM
 
 Le bits 7 e 6 es le banca, 0-3 (`bank0.bin` a `bank3.bin`). Le bit 7 elige le chip (bancas 0 e 1, o 2 e 3) e le bit 6 su medietate inferior o superior (SCH).
 
@@ -90,13 +73,37 @@ Le bits 6 e 7 de $FD06 elige le banca a $E000. Le porta non pote esser legite ut
 
 Le byte post le `RST` es le medietate basse de un adresse in $E000-$E0FF, ubi cata banca ha un tabula de saltos. Le gestor commuta le banca, appella, commuta retro e retorna post le byte. Pro `RST 4` le valor a $00D4 es addite prime: 0 pro mathematica in software, $7B si un 9511 esseva trovate al reset.
 
-## Adresses de dispositivos
+#### Modulos del firmware
 
-### $FB00 chip mathematic (AMD 9511)
+| Adresse de memoria  | Description |
+|-----------------|-------------|
+| ` C000 -  C6BF` | Utilitates mathematic |
+| ` C6C0 -  C718` | Commutation de bancas |
+| ` C719 -  D100` | Gestor BASIC |
+| ` D101 -  D194` | Gestor de textos |
+| ` D195 -  D23C` | Gestor de heap |
+| ` D23D -  D8FA` | Gestor I/O |
+| ` D8FB -  D9F4` | Gestor de interruptiones |
+| ` D9F5 -  DAD3` | Gestor de errores |
+| ` DAD4 -  DDD0` | Rutinas de impression |
+| ` DDD1 -  DE01` | Rutinas de servicio de codification |
+| ` DE02 -  DEB4` | Utilitates de byte singule/duple |
+| ` DEB5 - 0ECAA` | Modulo de execution/run-time BASIC |
+| `0ECAB - 0EFFF` | Gestor de listas |
+| `1E000 - 1EE6D` | Pacchetto mathematic |
+| `1EE6E - 1EFFF` | Modulo sonor |
+| `2E000 - 2EBF3` | Pacchetto de pilotamento del schermo |
+| `2EBF4 - 2EFFF` | Pacchetto del editor |
+| `3E000 - 3E9FF` | Pacchetto de codification |
+| `3EA00 - 3EFFF` | Pacchetto de utilitate |
+
+## Dispositivos
+
+### Chip mathematic - AMD 9511 ($FB00)
 
 $FB00 datos, $FB02 commando (scription) e stato (lectura). Le chip face attender le processator. Cargas e immagazinationes de 16 bits (`LHLD`, `SHLD`) non functiona con illo (RM).
 
-### $FC00 generator de sono (8253)
+### Generator de sono - Intel 8253 ($FC00)
 
 | Adresse | Uso |
 |---|---|
@@ -106,18 +113,35 @@ $FB00 datos, $FB02 commando (scription) e stato (lectura). Le chip face attender
 | $FC06 | Controlo |
 
 Scribe $36, $76 o $B6 a $FC06 pro le oscillator 0, 1 o 2 (unda quadrate, duo bytes), pois le byte basse e alte de
-2,000,000 / frequentia a su adresse. Le `FREQ` de BASIC face le division. Extension 31 Hz a 1 MHz. RM numera le oscillatores 1 a 3 in
+2,000,000 / frequentia a su adresse. Le `FREQ` de BASIC face le division. Intervallo 31 Hz a 1 MHz. RM numera le oscillatores 1 a 3 in
 alicun locos.
 
-### $FD00 I/O discrete
+### I/O de dispositivos discrete ($FD00)
 
-| Adresse | | Bits |
-|---|---|---|
-| $FD00 | lectura | 2 signalo de pagina; 3 exito serial preste (DTR); 4 e 5 botones de paletta, 1 = premite; 6 aleatori; 7 entrata de cassetta |
-| $FD01 | lectura | Cata accesso initia le temporisator del paletta |
-| $FD04 | scriptura | 0-3 volumine del oscillator 0, 4-7 oscillator 1 |
-| $FD05 | scriptura | 0-3 volumine del oscillator 2, 4-7 ruito |
-| $FD06 | scriptura | 0 exito de cassetta; 1-2 e 3 selection e activation del paletta; 4, 5 motores de cassetta 1 e 2, 0 = in marcha; 6-7 banca ROM |
+| Adresse de memoria | Modo  | bit | Description |
+|----------------|-------|-----|-------------|
+| `FD00`         | lectura  |     | POR1 IN |
+|                |       |   0 | nulle |
+|                |       |   1 | nulle |
+|                |       |   2 | PIPGE: Signal de pagina |
+|                |       |   3 | PIDTR: Exito serial preste (DTR)|
+|                |       |   4 | PIBU1: Boton sur paletta 1 (1 = premite) |
+|                |       |   5 | PIBU2: Boton sur paletta 2 (1 = premite) |
+|                |       |   6 | PIRPI: Datos aleatori |
+|                |       |   7 | PICAI: Datos de entrata de cassetta |
+| `FD01`         | lectura  |     | PDLST: IN  Impulsio singule usate pro activar le circuito temporisator del paletta |
+| `FD04`         | scriptura |     | POR1:  OUT  |
+|                |       | 0-3 | Volumine del oscillator canale 0 |
+|                |       | 4-7 | Volumine del oscillator canale 1 |
+| `FD05`         | scriptura |     | POR1:  OUT  |
+|                |       | 0-3 | Volumine del oscillator canale 2 |
+|                |       | 4-7 | Volumine del generator de ruito aleatori |
+| `FD06`         | scriptura |     | POR0:  OUT |
+|                |       |   0 | POCAS: Datos de exito de cassetta |
+|                |       | 1-3 | Selection e activation del paletta |
+|                |       |   4 | POCM1:  Controlo de motor de cassetta 1 (0 = in marcha) |
+|                |       |   5 | POCM2:  Controlo de motor de cassetta 2 (0 = in marcha) |
+|                |       | 6-7 | Commutation de bancas ROM |
 
 Le ROM mantene copias del portas de exito, pois un programma que cambia un bit non debe perturbar le alteres. Cambiar $FD06 ab un programma in RAM sin restabilir le banca pote facer collider BASIC.
 
@@ -127,13 +151,13 @@ Le ROM mantene copias del portas de exito, pois un programma que cambia un bit n
 
 **Volumines.** SCH etiquetta le duo medietates de $FD04 e $FD05 al inverso. Le tabula supra es lo que le ROM usa (`bank1/sound.asm`) e lo que RM dice.
 
-### $FE00 porta parallel (8255)
+### $FE00 porta parallel / bus DCE (8255)
 
 $FE00, $FE01, $FE02 es le portas A, B, C (nominate 0, 1, 2 sur le bus DCE). $FE03 es controlo.
 
 ### $FF00 TICC
 
-| Adresse | | Uso |
+| Adresse | Modo | Uso |
 |---|---|---|
 | $FF00 | lectura | Entrata serial |
 | $FF01 | lectura | Bits 0-6 columnas del claviero; 7 es IN7 del bus DCE, connectite al signalo de blanking de pagina de 20 ms |
@@ -184,7 +208,7 @@ Proque RST 4 e 5 es usate como appellos, BASIC non usa interruptiones serial. Il
 | 4 | 4 | , | D | L | T | ^ | tab |
 | 5 | 5 | - | E | M | U | spatio | ctrl |
 | 6 | 6 | . | F | N | V | rept | break |
-| 7 | 7 | / | G | O | W | cancela char | majuscula |
+| 7 | 7 | / | G | O | W | cancela char | shift |
 
 Le litteras sin shift es majusculas. CTRL es un serratura que inversa isto. Le codices veni de tabulas a $E8C5
 e $E8FD in le banca 3, per un punctator, assi un programma pote fornir le suos proprie.
@@ -217,6 +241,7 @@ Le datos seque in pares de bytes, cata par coperi octo punctos, sinistra prime.
 Le characteres veni de un ROM que le processator non pote vider. Illos es circa 6 x 9 in un cella de 8 x 16.
 
 ### Colores
+![Paletta](../../../en/computer_8bit/DAI/img/palette.png)
 
     0 black         4 purple brown    8 grey          12 light blue
     1 dark blue     5 emerald green   9 middle blue   13 light green
@@ -307,51 +332,9 @@ Le files de enregistramentos pro emulatores es describite in [DAI-files.md](DAI-
 **Nivello de entrata.** Vivien averti contra alimentar le entrata de cassetta ab le exito audio de un computator a multo plus de 1 volt: supra circa 2 V
 le amplificator (IC14) pote esser destruite. Placas ante version 7 necessita circa 1 V pro functionar, version 7 circa 0.2 V.
 
-## Connectores
+## Hardware generic
 
-Numeration del socculos DIN de 6 pinos a 240 grados, reguardante in le socculo sur le computator, e le significato de cata pin (RM):
-
-| Pin | Cassetta | Paletta | Stereo |
-|---|---|---|---|
-| 1 | Exito al registrator | +5V | |
-| 2 | Motor | Pot 3 | Sinistra |
-| 3 | Motor | Pot 2 | Dextera |
-| 4 | non usate | Boton | |
-| 5 | Entrata del registrator | Pot 1 | |
-| 6 (centro) | Terra | Terra | Terra |
-
-**RS232**, D femina de 25 vias: 1 terra, 2 datos exito, 3 datos entrata, 4 entrata preste (alte = preste; aperte = preste), 5, 6 e 8 +12V a transverso de 220 ohm, 7 terra. Illo es
-cablate como un terminal, assi 2 e 3 pote necessitar esser cruciate. Ab revision 7 del placa, le pinos 23 e 24 porta le contactos de motor del cassetta 1 (SCH).
-
-**Bus DCE**: vide [DCE.md](DCE.md) pro le pinout del connector e le precautiones sur le discrepantias inter le pinout scannate e le connector schematic de 31 pinos.
-
-Le exito de television es sur le canal UHF 36.
-
-## Al accension
-
-Le processator comencia a 0 ma le hardware le face recuperar ab $C000: post un reset, duo portas inverte le duo lineas de adresse superior usque que le processator mesme produce prime un adresse de $8000 o plus (SCH). Le ROM pois ordina le pila e interruptiones, cerca le chip mathematic, trova
-le alto del RAM, appronta le schermo, monstra le banner, e proba le bus DCE pro alique ab que initiar. Illo attende un clave. Si le prime
-clave veni del entrata RS232, illo deveni le dispositivo de entrata.
-
-## Comparate con le sito francese
-
-Comparate con le [Sito DAI de Bruno Vivien](REFERENCE.md#sito-dai-de-bruno-vivien).
-
-| Subjecto | Pagina | Resultato |
-|---|---|---|
-| Processator, dimensiones de memoria, RAM del pila | `introduction.html`, `reparation.htm` | Concorda |
-| Commutation de bancas ROM | `doctechnique/Selection_ROMS.html` | Concorda sur $FD06. Su linea final nomina RST 1, 2 e 3; le ROM usa 1, 4 e 5 |
-| Dispositivos sur paginas integre, $F8 a $FF | `doctechnique/DecodageAdresse.html` | Concorda |
-| $C000, $E000 e intervallos de RAM | PROMs IC44, IC46 | Concorda |
-| Adresses del texto sur le schermo | `Adresses_Octets_Controle_Couleur.pdf` | Concorda, lineas 1 a 7 comparate |
-| Bits de banda, checksum, vectores a $02C5 | `formatcassette.htm`, `AudioCassetteInterface/` | Concorda. Postambulo addite hic |
-| Overflow del pila | `TAC/StackOverflow.png`, schema folio 1 | **Esseva errate hic**: solmente scripturas lo causa |
-| Stereo, palettas, initio | Schemas folios 1, 5, 7, 8 | Questiones aperte nunc respondite |
-| Pinos del bus DCE | Schema folio 1 | Differe, vide Connectores |
-
-Non comparate: le manual de servicio, que es un scan sin texto.
-
-## Le video e le 8080 comparti le RAM
+### Le video e le 8080 comparti le RAM
 
 Le PROM de puncto jalne (IC99, 74S288, folio 2) lo distribue. Su entratas es le phase, un conto de 0 a 7 ab IC85
 (folio 4), e si le 8080 vole le RAM. In cata gruppo de octo phases, 4 a 6 es le mesme si illo lo vole o non,
@@ -375,3 +358,58 @@ illo pote esser un tertio plus lentemente.
 
 Un banda real concorda que le ROM non attende : in le enregistramento describite in *Restauration Columbo* de Vivien su bits es 58 a 73 monstras longe a 44.1kHz, 67 in media,
 e contante le cyclos del ROM a 2MHz da 67.4.
+
+### Al accension
+
+Le processator comencia a 0 ma le hardware le face recuperar ab $C000: post un reset, duo portas inverte le duo lineas de adresse superior usque que le processator mesme produce prime un adresse de $8000 o plus (SCH). Le ROM pois ordina le pila e interruptiones, cerca le chip mathematic, trova
+le alto del RAM, appronta le schermo, monstra le banner, e proba le bus DCE pro alique ab que initiar. Illo attende un clave. Si le prime
+clave veni del entrata RS232, illo deveni le dispositivo de entrata.
+
+### Connectores
+
+Numeration del socculos DIN de 6 pinos a 240 grados, reguardante in le socculo sur le computator, e le significato de cata pin (RM):
+
+| Pin | Cassetta | Paletta | Stereo |
+|---|---|---|---|
+| 1 | Exito al registrator | +5V | |
+| 2 | Motor | Pot 3 | Sinistra |
+| 3 | Motor | Pot 2 | Dextera |
+| 4 | non usate | Boton | |
+| 5 | Entrata del registrator | Pot 1 | |
+| 6 (centro) | Terra | Terra | Terra |
+
+**RS232**, D femina de 25 vias: 1 terra, 2 datos exito, 3 datos entrata, 4 entrata preste (alte = preste; aperte = preste), 5, 6 e 8 +12V a transverso de 220 ohm, 7 terra. Illo es
+cablate como un terminal, assi 2 e 3 pote necessitar esser cruciate. Ab revision 7 del placa, le pinos 23 e 24 porta le contactos de motor del cassetta 1 (SCH).
+
+**Bus DCE**: vide [DCE.md](DCE.md) pro le pinout del connector e le precautiones sur le discrepantias inter le pinout scannate e le connector schematic de 31 pinos.
+
+Le exito de television es sur le canal UHF 36.
+
+# Referentias
+Compilate ab iste fontes, marcate ubi illo importa:
+
+- **RM**: le manual de referentia (PCRM.pdf), sectiones 1 a 5.
+- **FM**: le mappa de memoria del Manual del Firmware.
+- **ROM**: lo que le firmware V1.1 face, ab su codice fonte in `documents/reference/rom-source/`.
+- **SCH**: le schemas Indata, revision 7.1 (1982), e le contentos del PROMs de adresses, ambe ab le sito DAI de Bruno Vivien, listate
+  al fin.
+
+Nihil hic esseva mesurate sur un machina. Ubi le fontes discorda, le texto lo indica.
+
+## Comparate con le sito francese
+
+Comparate con le [Sito DAI de Bruno Vivien](REFERENCE.md#sito-dai-de-bruno-vivien).
+
+| Subjecto | Pagina | Resultato |
+|---|---|---|
+| Processator, dimensiones de memoria, RAM del pila | `introduction.html`, `reparation.htm` | Concorda |
+| Commutation de bancas ROM | `doctechnique/Selection_ROMS.html` | Concorda sur $FD06. Su linea final nomina RST 1, 2 e 3; le ROM usa 1, 4 e 5 |
+| Dispositivos sur paginas integre, $F8 a $FF | `doctechnique/DecodageAdresse.html` | Concorda |
+| $C000, $E000 e intervallos de RAM | PROMs IC44, IC46 | Concorda |
+| Adresses del texto sur le schermo | `Adresses_Octets_Controle_Couleur.pdf` | Concorda, lineas 1 a 7 comparate |
+| Bits de banda, checksum, vectores a $02C5 | `formatcassette.htm`, `AudioCassetteInterface/` | Concorda. Postambulo addite hic |
+| Overflow del pila | `TAC/StackOverflow.png`, schema folio 1 | **Esseva errate hic**: solmente scripturas lo causa |
+| Stereo, palettas, initio | Schemas folios 1, 5, 7, 8 | Questiones aperte nunc respondite |
+| Pinos del bus DCE | Schema folio 1 | Differe, vide Connectores |
+
+Non comparate: le manual de servicio, que es un scan sin texto.

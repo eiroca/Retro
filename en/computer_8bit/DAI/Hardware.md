@@ -2,65 +2,46 @@
 
 Source: [DAI development hardware documentation](REFERENCE.md#dai-development-hardware-documentation)
 
-Compiled from these sources, marked where it matters:
+## Index
 
-- **RM**: the reference manual (PCRM.pdf), sections 1 to 5.
-- **FM**: the Firmware Manual memory map.
-- **ROM**: what the V1.1 firmware does, from its source in `documents/reference/rom-source/`.
-- **SCH**: the Indata schematics, revision 7.1 (1982), and the contents of the address PROMs, both from Bruno Vivien's DAI site, listed
-  at the end.
+- [Memory](#memory)
+- [Devices](#devices)
+- [Interrupts](#interrupts)
+- [Keyboard](#keyboard)
+- [Display](#display)
+- [Sound and stereo](#sound-and-stereo)
+- [Paddles](#paddles)
+- [Cassette](#cassette)
+- [Generic Hardware](#generic-hardware)
+- [Reference](#reference)
+- [Checked against the French site](#checked-against-the-french-site)
 
-Nothing here was measured on a machine. Where the sources disagree it says so.
+## Memory 
 
-## Summary
+**Memory Map**
+| Type | Address | Contents |
+|---|---|---|
+| RAM | $0000-$003F | Interrupt and RST entry points, set up by the ROM |
+| RAM | $0040-$02EB | System variables, see `include/system.inc` in the same place |
+| RAM | $02EC-$xxxx | Heap, BASIC program, symbol table, free |
+| RAM | $xxxx-$BFFF | Screen. $B350-$BFFF for text mode 0|
+| ROM | $C000-$DFFF | Fixed ROM |
+| ROM | $E000-$EFFF | 4 switchable ROM banks: 0, 1, 2 or 3 |
+| Device | $F000-$F7FF | X-bus ROM, for instance SD-DOS. Writing here signals *stack overflow* |
+| RAM | $F800-$F8FF | Static RAM for the stack |
+| Device | $F900-$FAFF | Spare |
+| Device | $FB00-$FBFF | Devices - maths chip (AMD 9511) |
+| Device | $FC00-$FCFF | Devices - sound generator (8253) |
+| Device | $FD00-$FDFF | Devices - discrete I/O |
+| Device | $FE00-$FEFF | Devices - parallel port / DCE bus (8255) |
+| Device | $FF00-$FFFF | Devices - TICC |
 
-| | |
-|---|---|
-| Processor | 8080A at 2 MHz |
-| RAM | 8K, 12K, 32K, 36K or 48K dynamic, plus 256 bytes static for the stack |
-| ROM | 24K: 8K fixed, 16K in four switched 4K banks |
-| Maths | Socket for an AMD 9511, optional |
-| Display | Own logic, reads main RAM. PAL, SECAM, NTSC or monitor by plug-in module. 16 colours |
-| Sound | Intel 8253, three oscillators; noise generator; four volume controls; stereo |
-| Timers, interrupts, serial, keyboard | One chip, called TICC (TMS 5501) |
-| Parallel port | Intel 8255, brought out as the DCE bus |
-| Other | Two cassette interfaces with motor control, two paddles with three controls each |
 
-All input and output is memory mapped; the 8080's IN and OUT ports are not used for anything inside the machine.
-
-## Block diagram
-
-    +--------+    +---------+    +-------------+    +---------+ 16 bits +---------+
-    | 8080A  |--->| address |--->| RAM address |--->|   RAM   |-------->|  video  |--> TV
-    |        |    | routing |    | multiplexer |<-+ |  A B C  |         | and     |
-    +--------+    +---------+    +-------------+  | +---------+         | chars   |
-        |           |     |                       +---------------------|         |
-        |        24K ROM  I/O select              video addresses       +---------+
-        |                 |
-    ====+=================+============== 8-bit data bus ========================
-          |        |         |         |          |          |          |
-        TICC     9511     cassettes  keyboard  paddles   8253+noise    8255
-        RS232    socket    1 and 2   via TICC            sound        DCE bus
-
-## Memory map (48K)
-
-| Address | Contents |
-|---|---|
-| $0000-$003F | Interrupt and RST entry points, set up by the ROM |
-| $0040-$02EB | System variables, see `include/system.inc` in the same place |
-| $02EC- | Heap, BASIC program, symbol table, free |
-| top down to `screenBottom` | Screen. $B350-$BFFF for text |
-| $C000-$DFFF | Fixed ROM |
-| $E000-$EFFF | ROM bank 0, 1, 2 or 3 |
-| $F000-$F7FF | Nothing inside the machine. X-bus ROM, for instance SD-DOS. Writing here signals *stack overflow* |
-| $F800-$F8FF | Static RAM for the stack |
-| $F900-$FAFF | Spare |
-| $FB00-$FFFF | Devices |
 
 Each device decodes only the top byte of its address, and a few low bits. So $FFF3 is the same register as $FF03, and
 $FE3E the same as $FE02. The firmware uses $FFF0-$FFFD for TICC, where RM gives $FF00-$FF0D.
 
-### Main RAM
+### RAM addresses
 
 There are three banks, A, B and C, of 4K or 16K each.
 
@@ -75,7 +56,9 @@ There are three banks, A, B and C, of 4K or 16K each.
 B holds even addresses and C odd, so the video logic can read 16 bits at once. A cannot be displayed. The
 layout is set by one PROM and a switch. The ROM finds the size by testing one byte every 4K (`FindTopOfMemory`).
 
-### ROM banks
+### ROM addresses
+
+#### ROM banks
 
 Bits 7 and 6 are the bank, 0-3 (`bank0.bin` to `bank3.bin`). Bit 7 picks the chip (banks 0 and 1, or 2 and 3) and bit 6 its lower or upper half (SCH).
 
@@ -92,14 +75,38 @@ The byte after the `RST` is the low half of an address in $E000-$E0FF, where eac
 of jumps. The handler switches bank, calls, switches back and returns past the byte. For `RST 4` the value at $00D4 is
 added first: 0 for software maths, $7B if a 9511 was found at reset.
 
-## Device addresses
+#### Firmware modules
 
-### $FB00 maths chip (AMD 9511)
+| Memory Address  | Description |
+|-----------------|-------------|
+| ` C000 -  C6BF` | Math. utilities |
+| ` C6C0 -  C718` | Bank Switching |
+| ` C719 -  D100` | BASIC handler |
+| ` D101 -  D194` | string handler |
+| ` D195 -  D23C` | Heap handler |
+| ` D23D -  D8FA` | I/O handler |
+| ` D8FB -  D9F4` | Interrupt handler |
+| ` D9F5 -  DAD3` | Error handler |
+| ` DAD4 -  DDD0` | Print routines |
+| ` DDD1 -  DE01` | Encoding service routines |
+| ` DE02 -  DEB4` | Single/double byte utilities |
+| ` DEB5 - 0ECAA` | BASIC execution/run-time module |
+| `0ECAB - 0EFFF` | List handler |
+| `1E000 - 1EE6D` | Math. package |
+| `1EE6E - 1EFFF` | Sound module |
+| `2E000 - 2EBF3` | Screen driving package |
+| `2EBF4 - 2EFFF` | Editor package |
+| `3E000 - 3E9FF` | Encoding package |
+| `3EA00 - 3EFFF` | Utility package |
+
+## Devices
+
+### Math Chip - AMD 9511 ($FB00)
 
 $FB00 data, $FB02 command (write) and status (read). The chip makes the processor wait. 16-bit loads and
 stores (`LHLD`, `SHLD`) do not work with it (RM).
 
-### $FC00 sound generator (8253)
+### Sound Generator - Intel 8253 ($FC00)
 
 | Address | Use |
 |---|---|
@@ -112,15 +119,32 @@ Write $36, $76 or $B6 to $FC06 for oscillator 0, 1 or 2 (square wave, two bytes)
 2,000,000 / frequency to its address. BASIC's `FREQ` does the division. Range 31 Hz to 1 MHz. RM numbers the oscillators 1 to 3 in
 places.
 
-### $FD00 discrete I/O
+### Discrete Devices I/O ($FD00)
 
-| Address | | Bits |
-|---|---|---|
-| $FD00 | read | 2 page signal; 3 serial output ready (DTR); 4 and 5 paddle buttons, 1 = pressed; 6 random; 7 cassette input |
-| $FD01 | read | Any access starts the paddle timer |
-| $FD04 | write | 0-3 volume of oscillator 0, 4-7 oscillator 1 |
-| $FD05 | write | 0-3 volume of oscillator 2, 4-7 noise |
-| $FD06 | write | 0 cassette output; 1-2 and 3 paddle select and enable; 4, 5 cassette motors 1 and 2, 0 = run; 6-7 ROM bank |
+| Memory Address | Mode  | bit | Description |
+|----------------|-------|-----|-------------|
+| `FD00`         | read  |     | POR1 IN |
+|                |       |   0 | none |
+|                |       |   1 | none |
+|                |       |   2 | PIPGE: Page signal |
+|                |       |   3 | PIDTR: Serial output ready (DTR)|
+|                |       |   4 | PIBU1: Button on paddle 1 (1 = pressed) |
+|                |       |   5 | PIBU2: Button on paddle 2 (1 = pressed) |
+|                |       |   6 | PIRPI: Random data |
+|                |       |   7 | PICAI: Cassette input data |
+| `FD01`         | read  |     | PDLST: IN  Single pulse used to trigger paddle timer circuit |
+| `FD04`         | write |     | POR1:  OUT  |
+|                |       | 0-3 | Volume oscillator channel 0 |
+|                |       | 4-7 | Volume oscillator channel 1 |
+| `FD05`         | write |     | POR1:  OUT  |
+|                |       | 0-3 | Volume oscillator channel 2 |
+|                |       | 4-7 | Volume random noise generator |
+| `FD06`         | write |     | POR0:  OUT |
+|                |       |   0 | POCAS: Cassette data output |
+|                |       | 1-3 | Paddle select and enable |
+|                |       |   4 | POCM1:  Cassette 1 motor control (0 = run) |
+|                |       |   5 | POCM2:  Cassette 2 motor control (0 = run) |
+|                |       | 6-7 | ROM bank switching |
 
 Copies of the output ports are kept by the ROM, as a program changing one bit must not disturb the
 others. Changing $FD06 from a program in RAM without restoring the bank will crash BASIC.
@@ -134,13 +158,13 @@ output as well. The ROM does the same, writing 0-5 to bits 0-2 and setting bit 3
 **Volumes.** SCH labels the two halves of $FD04 and $FD05 the other way round. The table above is what the ROM
 uses (`bank1/sound.asm`) and what RM says.
 
-### $FE00 parallel port (8255)
+### $FE00 parallel port / DCE bus (8255)
 
 $FE00, $FE01, $FE02 are ports A, B, C (called 0, 1, 2 on the DCE bus). $FE03 is control.
 
 ### $FF00 TICC
 
-| Address | | Use |
+| Address | Mode | Use |
 |---|---|---|
 | $FF00 | read | Serial input |
 | $FF01 | read | Bits 0-6 keyboard columns; 7 is IN7 of the DCE bus, joined to the 20 ms page blanking signal |
@@ -224,6 +248,7 @@ Data follows in pairs of bytes, each pair covering eight dots, left first.
 Characters come from a ROM the processor cannot see. They are about 6 x 9 in a cell of 8 x 16.
 
 ### Colours
+![Palette](img/palette.png)
 
     0 black         4 purple brown    8 grey          12 light blue
     1 dark blue     5 emerald green   9 middle blue   13 light green
@@ -314,52 +339,9 @@ Files of recordings for emulators are described in [DAI-files.md](DAI-files.md).
 **Input level.** Vivien warns against feeding the cassette input from a computer's audio output at much over 1 volt: above about 2 V
 the amplifier (IC14) can be destroyed. Boards before version 7 need about 1 V to work, version 7 about 0.2 V.
 
-## Connectors
+## Generic Hardware
 
-Numbering of the 6-pin 240 degree DIN sockets, looking into the socket on the computer, and the meaning of each pin (RM):
-
-| Pin | Cassette | Paddle | Stereo |
-|---|---|---|---|
-| 1 | Output to recorder | +5V | |
-| 2 | Motor | Pot 3 | Left |
-| 3 | Motor | Pot 2 | Right |
-| 4 | not used | Button | |
-| 5 | Input from recorder | Pot 1 | |
-| 6 (centre) | Ground | Ground | Ground |
-
-**RS232**, 25-way female D: 1 ground, 2 data out, 3 data in, 4 ready input (high = ready; open = ready), 5, 6 and 8 +12V through 220 ohm, 7 ground. It is
-wired as a terminal, so 2 and 3 may need crossing. From board revision 7, pins 23 and 24 carry the motor contacts of cassette 1 (SCH).
-
-**DCE bus**: see [DCE.md](DCE.md) for the connector pinout and the caveats about discrepancies between the scanned pinout and the 31-pin schematic connector.
-
-The television output is on UHF channel 36.
-
-## At power on
-
-The processor starts at 0 but the hardware makes it fetch from $C000: after a reset, two gates invert the top two
-address lines until the processor itself first produces an address of $8000 or more (SCH). The ROM then sets the stack and interrupts, looks for the maths chip, finds
-the top of RAM, sets up the screen, shows the banner, and tries the DCE bus for something to boot from. It waits for a key. If the first
-key comes from the RS232 input, that becomes the input device.
-
-## Checked against the French site
-
-Compared with [Bruno Vivien DAI site](REFERENCE.md#bruno-vivien-dai-site).
-
-| Subject | Page | Result |
-|---|---|---|
-| Processor, memory sizes, stack RAM | `introduction.html`, `reparation.htm` | Agrees |
-| ROM bank switching | `doctechnique/Selection_ROMS.html` | Agrees on $FD06. Its closing line names RST 1, 2 and 3; the ROM uses 1, 4 and 5 |
-| Devices on whole pages, $F8 to $FF | `doctechnique/DecodageAdresse.html` | Agrees |
-| $C000, $E000 and RAM ranges | PROMs IC44, IC46 | Agrees |
-| Addresses of text on the screen | `Adresses_Octets_Controle_Couleur.pdf` | Agrees, lines 1 to 7 compared |
-| Tape bits, checksum, vectors at $02C5 | `formatcassette.htm`, `AudioCassetteInterface/` | Agrees. Trailer added here |
-| Stack overflow | `TAC/StackOverflow.png`, schematic sheet 1 | **Was wrong here**: only writes cause it |
-| Stereo, paddles, start up | Schematic sheets 1, 5, 7, 8 | Open questions now answered |
-| DCE bus pins | Schematic sheet 1 | Differs, see Connectors |
-
-Not compared: the service manual, which is a scan without text.
-
-## The video and the 8080 share the RAM
+### The video and the 8080 share the RAM
 
 The yellow spot PROM (IC99, 74S288, sheet 2) shares it out. Its inputs are the phase, a count of 0 to 7 from IC85
 (sheet 4), and whether the 8080 wants the RAM. In each group of eight phases, 4 to 6 are the same whether it wants it or not,
@@ -383,3 +365,60 @@ it can be a third slower.
 
 A real tape agrees that the ROM doesn't wait : in the recording described in Vivien's *Restauration Columbo* its bits are 58 to 73 samples long at 44.1kHz, 67 on average,
 and counting the ROM's cycles at 2MHz gives 67.4.
+
+### At power on
+
+The processor starts at 0 but the hardware makes it fetch from $C000: after a reset, two gates invert the top two
+address lines until the processor itself first produces an address of $8000 or more (SCH). The ROM then sets the stack and interrupts, looks for the maths chip, finds
+the top of RAM, sets up the screen, shows the banner, and tries the DCE bus for something to boot from. It waits for a key. If the first
+key comes from the RS232 input, that becomes the input device.
+
+### Connectors
+
+Numbering of the 6-pin 240 degree DIN sockets, looking into the socket on the computer, and the meaning of each pin (RM):
+
+| Pin | Cassette | Paddle | Stereo |
+|---|---|---|---|
+| 1 | Output to recorder | +5V | |
+| 2 | Motor | Pot 3 | Left |
+| 3 | Motor | Pot 2 | Right |
+| 4 | not used | Button | |
+| 5 | Input from recorder | Pot 1 | |
+| 6 (centre) | Ground | Ground | Ground |
+
+**RS232**, 25-way female D: 1 ground, 2 data out, 3 data in, 4 ready input (high = ready; open = ready), 5, 6 and 8 +12V through 220 ohm, 7 ground. It is
+wired as a terminal, so 2 and 3 may need crossing. From board revision 7, pins 23 and 24 carry the motor contacts of cassette 1 (SCH).
+
+**DCE bus**: see [DCE.md](DCE.md) for the connector pinout and the caveats about discrepancies between the scanned pinout and the 31-pin schematic connector.
+
+The television output is on UHF channel 36.
+
+# Reference
+Compiled from these sources, marked where it matters:
+
+- **RM**: the reference manual (PCRM.pdf), sections 1 to 5.
+- **FM**: the Firmware Manual memory map.
+- **ROM**: what the V1.1 firmware does, from its source in `documents/reference/rom-source/`.
+- **SCH**: the Indata schematics, revision 7.1 (1982), and the contents of the address PROMs, both from Bruno Vivien's DAI site, listed
+  at the end.
+
+Nothing here was measured on a machine. Where the sources disagree it says so.
+
+## Checked against the French site
+
+Compared with [Bruno Vivien DAI site](REFERENCE.md#bruno-vivien-dai-site).
+
+| Subject | Page | Result |
+|---|---|---|
+| Processor, memory sizes, stack RAM | `introduction.html`, `reparation.htm` | Agrees |
+| ROM bank switching | `doctechnique/Selection_ROMS.html` | Agrees on $FD06. Its closing line names RST 1, 2 and 3; the ROM uses 1, 4 and 5 |
+| Devices on whole pages, $F8 to $FF | `doctechnique/DecodageAdresse.html` | Agrees |
+| $C000, $E000 and RAM ranges | PROMs IC44, IC46 | Agrees |
+| Addresses of text on the screen | `Adresses_Octets_Controle_Couleur.pdf` | Agrees, lines 1 to 7 compared |
+| Tape bits, checksum, vectors at $02C5 | `formatcassette.htm`, `AudioCassetteInterface/` | Agrees. Trailer added here |
+| Stack overflow | `TAC/StackOverflow.png`, schematic sheet 1 | **Was wrong here**: only writes cause it |
+| Stereo, paddles, start up | Schematic sheets 1, 5, 7, 8 | Open questions now answered |
+| DCE bus pins | Schematic sheet 1 | Differs, see Connectors |
+
+Not compared: the service manual, which is a scan without text.
+
