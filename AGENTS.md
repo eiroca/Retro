@@ -4,6 +4,7 @@ This file summarizes the specification and working conventions for agents contri
 
 - `openspec/specs/multilingual-repository-layout/spec.md`
 - `openspec/specs/technical-documentation-translation/spec.md`
+- `openspec/specs/dai-reference-documentation/spec.md`
 
 If this file and a spec disagree, the spec is authoritative. Changes to requirements should go through the OpenSpec propose/apply/archive workflow.
 
@@ -73,6 +74,13 @@ Follow Alexander Gode's grammar and IALA/IED vocabulary:
 - Nouns form plurals with `-s` after a vowel and `-es` after a consonant.
 - Prefer standard international vocabulary such as `computator`, `base de datos`, `rete`, `immagazinar`, `configurar`, `usator`, `systema`, `interfacie`, `implementar`, `expedir`.
 - Keep universal technical anglicisms without a settled equivalent unchanged (for example API, JSON, Docker, webhook).
+
+## DAI reference rules
+
+- `en/computer_8bit/DAI/REFERENCE.md` is the canonical register of external sources used by the DAI documentation, with matching translated registers under `it/` and `ia/`.
+- Every reference entry uses an H2 heading followed by metadata bullets in this consistent order when present: `URL` (online sources), `Citation` (printed/offline sources), `Published`, `Accessed`, and `Used in`. Each entry must include at least one source locator (`URL` or `Citation`) and a `Used in` line with relative links to the documents using it. Optional descriptive bullets or lists may follow the metadata.
+- Keep metadata field names in English across all language versions so entries retain the same structure; translate headings, citations, descriptions, and list content.
+- Add new external sources to the reference register and cite the corresponding entry from the document that uses it.
 
 ## OpenSpec workflow
 

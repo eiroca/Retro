@@ -1,4 +1,7 @@
 # DAI Personal Computer
 
 - [Informationes technic DAI](DAI.md)
+- [Bus DCE](DCE.md)
+- [Firmware 1.1](Firmware1.1.md)
 - [Manual operative de KEN-DOS](KEN-DOS_OperatingManual.md)
+- [Referentias](REFERENCE.md)
