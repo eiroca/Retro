@@ -69,6 +69,10 @@ NC              -        8     Not connected
 GROUND          6        4
 ```
 
+Avvertimentos sur le connector ab le referentia hardware: in le pinout scannate del bus DCE le pinos 1, 3, 10 e 12 es modificate a mano, dunque verificar los ante de connecter qualcunque cosa; le pin 4 non es legibile in le scan. Le schema Indata numera le mesme signales pro un differente connector de 31 pinos: porta 0: 24, 26, 28, 30, 29, 27, 25, 23; porta 1: 12, 10, 8, 7, 9, 11, 13, 15; porta 2: 18, 17, 16, 14, 19, 20, 21, 22; -5V sur le pin 1, +12V sur le 2, terra sur le 6, +5V sur le 31. Le duo non concorda sur le pinos de alimentation, dunque determinar qual connector le machina ha ante de connecter qualcunque cosa.
+
+Referentia: [Documentation hardware de developmento DAI](REFERENCE.md#documentation-hardware-de-developmento-dai)
+
 Fonte: DAI Reference Manual, DAInamic 0/1 (1980) e un cartella Indata DAI.  
 Riferimento: [Pagina DAI de Electrickery](REFERENCE.md#pagina-dai-de-electrickery)
 

@@ -30,3 +30,44 @@ Isto es le documentation fornite con le DAI:
 - Manual del firmware del DAI personal computer per B.J.Boerrigter
 
 - e un grande pila de copias de quasi toto lo que es lontanemente relationate...
+
+## Documentation hardware de developmento DAI
+
+- URL: <https://github.com/esp32-systems/dai/blob/main/documents/development/hardware.md>
+- Accessed: 2026-12-30
+- Used in: [Hardware.md](Hardware.md), [DAI.md](DAI.md), [DCE.md](DCE.md)
+
+## Documentation DAI SD-DOS
+
+- URL: <https://github.com/esp32-systems/dai/blob/main/documents/development/sddos.md>
+- Accessed: 2026-12-30
+- Used in: [SD-DOS.md](SD-DOS.md), [DAI.md](DAI.md)
+
+## Documentation del semi-compilator BASIC DAI
+
+- URL: <https://github.com/esp32-systems/dai/blob/main/documents/development/semicompiler.md>
+- Accessed: 2026-12-30
+- Used in: [Semicompiler.md](Semicompiler.md)
+
+## Documentation del files de programma DAI
+
+- URL: <https://github.com/esp32-systems/dai/blob/main/documents/development/dai-files.md>
+- Accessed: 2026-12-30
+- Used in: [DAI-files.md](DAI-files.md)
+
+## Sito DAI de Bruno Vivien
+
+- URL: <https://filedn.eu/l8fxcG16N8iQwXfMASdK9c4/DAI/>
+- Accessed: 2026-12-30
+- Used in: [Hardware.md](Hardware.md)
+
+## Repository DAI-SD-DOS
+
+- URL: <https://github.com/pit-le-rouge/DAI-SD-DOS>
+- Accessed: 2026-12-30
+- Used in: [SD-DOS.md](SD-DOS.md)
+
+## Manual SD-DOS 1.5
+
+- Citation: Manual SD-DOS 1.5
+- Used in: [SD-DOS.md](SD-DOS.md)

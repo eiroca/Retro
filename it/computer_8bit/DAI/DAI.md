@@ -4,6 +4,8 @@
 
 CPU: Intel 8080 2MHz
 
+Le informazioni hardware dettagliate sono in [Hardware.md](Hardware.md).
+
 ## Mappa di memoria
 
 | Indirizzo di memoria | Descrizione |
@@ -11,9 +13,10 @@ CPU: Intel 8080 2MHz
 | `0000-BFFF` | RAM |
 | `C000-DFFF` | ROM (non commutabile) |
 | `E000-EFFF` | ROM (4 banchi commutabili) |
-| `F000-F7FF` | Estensione ROM (opzionale) |
+| `F000-F7FF` | Estensione ROM (opzionale); la scrittura qui segnala stack overflow |
 | `F800-F8FF` | Stack della CPU |
-| `F900-FFFF` | I/O |
+| `F900-FAFF` | di riserva |
+| `FB00-FFFF` | dispositivi mappati in memoria |
 
 ### MODULI DEL FIRMWARE
 
@@ -49,6 +52,8 @@ CPU: Intel 8080 2MHz
 
 ### I/O mappate in memoria
 
+I dettagli dei registri dei dispositivi, degli interrupt e dei tempi sono in [Hardware.md](Hardware.md).
+
 #### Area I/O
 
 | Indirizzo di memoria | Descrizione |
@@ -82,9 +87,7 @@ CPU: Intel 8080 2MHz
 | | 4-7 | Volume generatore di rumore casuale |
 | `FD06` | | POR0:   OUT |
 | | 0 | POCAS: Dati di uscita cassetta |
-| | 1 | PDLMSK: Selezione paletta |
-| | 2 | PDPNA:  Abilitazione paletta |
-| | 3 | PIDTR: Pronto per l'uscita seriale|
+| | 1-3 | Selezione e abilitazione paletta (vedi [Hardware.md](Hardware.md)) |
 | | 4 | POCM1:  Controllo motore cassetta 1 (0 = in moto) |
 | | 5 | POCM2:  Controllo motore cassetta 2 (0 = in moto)) |
 | | 6-7 | Commutazione dei banchi ROM |
@@ -131,6 +134,13 @@ Il DAI-star non era solo un sistema a floppy disk, ma un sistema CP/M completo, 
 
 Fonte: DAInamic 26 & 30 (1985)  
 Riferimento: [Pagina DAI di Electrickery](REFERENCE.md#pagina-dai-di-electrickery)
+
+SD-DOS sostituisce il registratore a cassetta con una scheda SD collegata al bus DCE; vedi [SD-DOS.md](SD-DOS.md).
+
+## Software
+
+- [Semicompiler.md](Semicompiler.md) descrive il semi-compilatore BASIC DAI e il formato codificato dei programmi.
+- [DAI-files.md](DAI-files.md) descrive i file di programma DAI e i nastri compositi.
 
 ## Documentazione
 

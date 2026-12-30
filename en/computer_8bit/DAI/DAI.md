@@ -4,6 +4,8 @@
 
 CPU: Intel 8080 2MHz
 
+Detailed hardware information is in [Hardware.md](Hardware.md).
+
 ## Memory Map
 
 | Memory Address | Description |
@@ -11,9 +13,10 @@ CPU: Intel 8080 2MHz
 | `0000-BFFF` | RAM |
 | `C000-DFFF` | ROM (non-switchable) |
 | `E000-EFFF` | ROM (4 switchable banks) |
-| `F000-F7FF` | ROM extension (optional) |
+| `F000-F7FF` | ROM extension (optional); writing here signals stack overflow |
 | `F800-F8FF` | CPU Stack |
-| `F900-FFFF` | I/O |
+| `F900-FAFF` | spare |
+| `FB00-FFFF` | memory-mapped devices |
 
 ### FIRMWARE MODULES
 
@@ -49,6 +52,8 @@ CPU: Intel 8080 2MHz
 
 ### Memory Mapped I/O
 
+Device registers, interrupts, and timing details are in [Hardware.md](Hardware.md).
+
 #### I/O Area
 
 | Memory Address | Description |
@@ -82,9 +87,7 @@ CPU: Intel 8080 2MHz
 | | 4-7 | Volume random noise generator |
 | `FD06` | | POR0:   OUT |
 | | 0 | POCAS: Cassette data output |
-| | 1 | PDLMSK: Paddle select |
-| | 2 | PDPNA:  Paddle enable |
-| | 3 | PIDTR: Serial output ready|
+| | 1-3 | Paddle select and enable (see [Hardware.md](Hardware.md)) |
 | | 4 | POCM1:  Cassette 1 motor control (0 = run) |
 | | 5 | POCM2:  Cassette 2 motor control (0 = run)) |
 | | 6-7 | ROM bank switching |
@@ -131,6 +134,13 @@ The DAI-star wasn't just a floppy disk system, but a complete CP/M system, with 
 
 Source: DAInamic 26 & 30 (1985)  
 Reference: [Electrickery DAI page](REFERENCE.md#electrickery-dai-page)
+
+SD-DOS replaces the cassette recorder with an SD card connected to the DCE bus; see [SD-DOS.md](SD-DOS.md).
+
+## Software
+
+- [Semicompiler.md](Semicompiler.md) describes the DAI BASIC semi-compiler and encoded program format.
+- [DAI-files.md](DAI-files.md) describes DAI program files and composite tapes.
 
 ## Documentation
 

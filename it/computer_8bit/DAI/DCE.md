@@ -69,6 +69,10 @@ NC              -        8     Not connected
 GROUND          6        4
 ```
 
+Avvertenze sul connettore dal riferimento hardware: nel pinout scansionato del bus DCE i pin 1, 3, 10 e 12 sono stati modificati a mano, quindi verificarli prima di collegare qualsiasi cosa; il pin 4 non è leggibile nella scansione. Lo schema Indata numera gli stessi segnali per un diverso connettore a 31 pin: porta 0: 24, 26, 28, 30, 29, 27, 25, 23; porta 1: 12, 10, 8, 7, 9, 11, 13, 15; porta 2: 18, 17, 16, 14, 19, 20, 21, 22; -5V sul pin 1, +12V sul 2, massa sul 6, +5V sul 31. I due connettori non concordano sui pin di alimentazione, quindi accertarsi di quale connettore disponga la macchina prima di collegare qualsiasi cosa.
+
+Riferimento: [Documentazione hardware di sviluppo DAI](REFERENCE.md#documentazione-hardware-di-sviluppo-dai)
+
 Fonte: DAI Reference Manual, DAInamic 0/1 (1980) e una cartella Indata DAI.  
 Riferimento: [Pagina DAI di Electrickery](REFERENCE.md#pagina-dai-di-electrickery)
 

@@ -69,6 +69,10 @@ NC              -        8     Not connected
 GROUND          6        4
 ```
 
+Connector caveats from the hardware reference: the scanned DCE-bus pinout has pins 1, 3, 10, and 12 altered by hand, so check those before connecting anything; pin 4 is not legible in the scan. The Indata schematic numbers the same signals for a different 31-pin connector: port 0 is 24, 26, 28, 30, 29, 27, 25, 23; port 1 is 12, 10, 8, 7, 9, 11, 13, 15; port 2 is 18, 17, 16, 14, 19, 20, 21, 22; -5V on 1, +12V on 2, ground on 6, +5V on 31. The two do not agree on the supply pins, so find out which connector a machine has before plugging anything in.
+
+Reference: [DAI development hardware documentation](REFERENCE.md#dai-development-hardware-documentation)
+
 Source: DAI Reference Manual, DAInamic 0/1 (1980) and an Indata DAI folder.  
 Reference: [Electrickery DAI page](REFERENCE.md#electrickery-dai-page)
 
