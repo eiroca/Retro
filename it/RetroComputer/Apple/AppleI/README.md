@@ -1,0 +1,24 @@
+# Apple I
+
+- L'**Apple I** (scritto anche Apple-1) è un computer personale a 8 bit progettato da Steve Wozniak.
+- Fu introdotto dalla Apple Computer Company nel 1976 come primo prodotto dell'azienda.
+- La macchina era venduta come scheda a circuito stampato assemblata, non come computer completo in un case.
+- Gli acquirenti fornivano tastiera, display, contenitore e alimentatore.
+- Il processore è un MOS Technology 6502 a circa 1 MHz.
+- La scheda standard aveva 4 KB di RAM, espandibili a 8 KB, e 256 byte di ROM.
+- Il monitor in ROM forniva una semplice interfaccia da tastiera per esaminare la memoria e inserire codice macchina.
+- L'uscita video usava un circuito a registro di scorrimento per visualizzare 24 righe di 40 caratteri maiuscoli.
+- Programmi e dati erano memorizzati su normali cassette audio tramite un'interfaccia a cassetta.
+- Un singolo connettore di espansione esponeva alimentazione e segnali per schede periferiche.
+- Steve Wozniak progettò hardware e firmware, mentre Steve Jobs curò promozione e vendite.
+- La produzione iniziò nel 1976 e la scheda fu venduta agli hobbisti tramite negozi e vendita diretta.
+- Il prezzo era di 666,66 dollari USA, una cifra volutamente ripetitiva scelta dall'azienda.
+- Il software iniziale comprendeva un monitor, un caricatore da cassetta e un interprete BASIC separato disponibile su cassetta.
+- Il terminale video e l'interfaccia a cassetta rendevano la scheda utilizzabile con apparecchiature di consumo economiche.
+- Il progetto dimostrò che un microcomputer utile poteva essere costruito con pochi chip.
+- Stabilì la piattaforma 6502 e l'orientamento hobbistico che l'Apple II avrebbe ampliato.
+- L'Apple I fu dismesso nel 1977 dopo l'introduzione dell'Apple II.
+- Furono costruiti circa 200 esemplari, rendendo le schede originali superstiti molto ricercate dai collezionisti.
+- L'Apple I è ricordato come uno dei primi prodotti microinformatici completi di Apple.
+- Documentazione dettagliata: [Apple I](AppleI.md).
+- Fonte: [Apple I](../REFERENCE.md#apple-i) su Wikipedia.

@@ -1,0 +1,23 @@
+# Apple ///
+
+- Le **Apple III** es un computator personal orientate al business rilasciate per Apple Computer in 1980 como le successor previste del Apple II.
+- Illo se adressava a usatores de affaires con un claviero complete in stilo de machina a scriber, litteras majuscule e minuscule, claves de cursor, claviero numeric e schermo a 80 columnas.
+- Le machina usava un processator MOS Technology 6502A a circa 2 MHz.
+- Illo esseva fornite con 128 KB de RAM, expandibile a 512 KB, e includeva un unitate de disco flexible de 5,25 pollices integrate.
+- Le Sophisticated Operating System (SOS) de Apple forniva le ambiente native pro discos e files, con UCSD Pascal e CP/M disponibile per placas additional.
+- Le Apple III supportava un schermo monochromatic e modos graphic de plus alte resolution pro software de affaires e productivitate.
+- Illo introduceva un rellogio in tempore real e supporto pro discos dur exterior como le ProFile.
+- Le disveloppamento esseva accelerate pro competir in le mercato de affaires, e le prime unitates suffreva de problemas de fiabilitate e supercalefaction.
+- Le designo non habeva un ventilator de refrigeration e le calor poteva allentar chips in su zoculos; un revision hardware posterior corrigeva alicun de iste defectos.
+- Un programma de substitution in 1981 cambiava le prime machinas afficite per placas revidite.
+- Le venditas remaneva debile a causa del precio elevate, del software limitate e del concurrentia del IBM PC e de altere computatores de affaires.
+- Un Apple III Plus revidite esseva introducite in 1983 con un precio plus basse e melior fiabilitate.
+- Le linea Apple III esseva discontinuate in 1984, rendente lo un del principal productos de Apple con minus successo.
+- Le plattforma SOS e le functiones de affaires influentiava le designos posterior de Apple, ma illo nunquam substitueva le Apple II in le mercato.
+- Le systema entrava in vendita in maio 1980 post un processo de disveloppamento retardate.
+- Le precio initial esseva elevate pro un computator personal e lo positionava como systema de affaires de fascia alte.
+- Apple positionava le Apple III juxta le Apple II in vice de como un substituto directe quando le venditas decepcionava.
+- Le Apple III usava SOS in vice del ambientes Integer e Applesoft BASIC familiar del Apple II.
+- Le cassa esseva designate pro impilar se con monitores e unitates externe, reflectente su scopo orientate al officio.
+- Nonostante le fallimento commercial, le Apple III es recordate pro su ambiciosi conjunto de functiones de affaires e su lancio problematic.
+- Fonte: [Apple III](../REFERENCE.md#apple-iii) sur Wikipedia.

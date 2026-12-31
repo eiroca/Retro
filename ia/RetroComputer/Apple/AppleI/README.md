@@ -1,0 +1,24 @@
+# Apple I
+
+- Le **Apple I** (etiam scripte Apple-1) es un computator personal de 8 bits designate per Steve Wozniak.
+- Illo esseva introducite per le Apple Computer Company in 1976 como le prime producto del compania.
+- Le machina esseva vendite como placa de circuito imprimite assemblate, non como un computator complete in un cassa.
+- Le compratores forniva su proprie claviero, schermo, cassa e alimentator.
+- Su processator es un MOS Technology 6502 que functiona a circa 1 MHz.
+- Le placa standard includeva 4 KB de RAM, expandibile a 8 KB, e 256 bytes de ROM.
+- Le monitor in ROM offereva un simple interfacie de claviero pro examinar le memoria e inserer codice de machina.
+- Le output video usava un circuito de registro de scorrimento pro monstrar 24 lineas de 40 characteres majuscule.
+- Programmas e datos esseva immagazinate in cassettas audio ordinari per un interfacie de cassetta.
+- Un singule connector de expansion exponeva alimentation e signalos pro placas peripheric.
+- Steve Wozniak designava hardware e firmware, durante que Steve Jobs curava promotion e venditas.
+- Le production comenciava in 1976 e le placa esseva vendite a hobbyistas per botecas e vendita directe.
+- Le precio esseva US$666,66, un cifra intentionalmente repetitive seligite per le compania.
+- Le software initial includeva un monitor, un cargator de cassetta e un interprete BASIC separate disponibile sur cassetta.
+- Le terminal video e le interfacie de cassetta rendeva le placa utilisabile con equipamento de consumo poco costose.
+- Le designo demonstrava que un microcomputator utile poteva esser construite con pauc chips.
+- Illo establiva le plattforma 6502 e le orientation hobbyista que le Apple II plus tarde ampliava.
+- Le Apple I esseva discontinuate in 1977 post le introduction del Apple II.
+- Circa 200 unitates esseva construite, rendente le placas original supervivente multo collectibile.
+- Le Apple I es recordate como un del prime productos microinformatic complete de Apple.
+- Documentation detaliate: [Apple I](AppleI.md).
+- Fonte: [Apple I](../REFERENCE.md#apple-i) sur Wikipedia.

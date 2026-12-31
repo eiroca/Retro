@@ -1,0 +1,24 @@
+# Apple I
+
+- The **Apple I** (also written Apple-1) is an 8-bit personal computer designed by Steve Wozniak.
+- It was introduced by the Apple Computer Company in 1976 as the company's first product.
+- The machine was sold as an assembled circuit board rather than a complete computer in a case.
+- Buyers supplied their own keyboard, display, enclosure, and power supply.
+- Its processor is a MOS Technology 6502 running at approximately 1 MHz.
+- The standard board shipped with 4 KB of RAM, expandable to 8 KB, and 256 bytes of ROM.
+- The ROM monitor provided a simple keyboard interface for inspecting memory and entering machine code.
+- Video output used a shift-register circuit to display 24 lines of 40 uppercase characters.
+- Programs and data were stored on ordinary audio cassettes through a cassette interface.
+- A single expansion connector exposed power and signals for peripheral cards.
+- Steve Wozniak designed the hardware and firmware, while Steve Jobs handled promotion and sales.
+- Production began in 1976 and the board was sold to hobbyists through shops and direct sales.
+- The price was US$666.66, a deliberately repeating figure chosen by the company.
+- Early software included a monitor, a cassette loader, and a separate BASIC interpreter available on cassette.
+- The board's video terminal and cassette interface made it usable with inexpensive consumer equipment.
+- The design demonstrated that a useful microcomputer could be built with a small number of chips.
+- It established the 6502 platform and hobbyist focus that the Apple II later expanded.
+- The Apple I was discontinued in 1977 after the Apple II was introduced.
+- About 200 units were built, making surviving original boards highly collectible today.
+- The Apple I is remembered as one of the earliest complete microcomputer products from Apple.
+- Detailed documentation: [Apple I](AppleI.md).
+- Source: [Apple I](../REFERENCE.md#apple-i) on Wikipedia.

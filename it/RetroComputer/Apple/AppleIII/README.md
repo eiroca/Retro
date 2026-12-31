@@ -1,0 +1,23 @@
+# Apple ///
+
+- L'**Apple III** è un computer personale orientato al business rilasciato da Apple Computer nel 1980 come successore previsto dell'Apple II.
+- Era destinato agli utenti aziendali con tastiera completa in stile macchina da scrivere, lettere maiuscole e minuscole, tasti cursore, tastierino numerico e display a 80 colonne.
+- La macchina usava un processore MOS Technology 6502A a circa 2 MHz.
+- Era fornita con 128 KB di RAM, espandibili a 512 KB, e includeva un'unità floppy da 5,25 pollici integrata.
+- Il Sophisticated Operating System (SOS) di Apple forniva l'ambiente nativo per dischi e file, con UCSD Pascal e CP/M disponibili tramite schede aggiuntive.
+- L'Apple III supportava un display monocromatico e modalità grafiche a risoluzione più alta per software aziendali e di produttività.
+- Introduceva un orologio in tempo reale e il supporto per dischi rigidi esterni come il ProFile.
+- Lo sviluppo fu accelerato per competere nel mercato aziendale e le prime unità soffrirono di problemi di affidabilità e surriscaldamento.
+- Il design non aveva una ventola di raffreddamento e il calore poteva allentare i chip su zoccolo; una revisione hardware successiva risolse alcuni di questi difetti.
+- Un programma di sostituzione nel 1981 scambiò le prime macchine colpite con schede riviste.
+- Le vendite rimasero deboli a causa del prezzo elevato, del software limitato e della concorrenza dell'IBM PC e di altri computer aziendali.
+- Un Apple III Plus rivisto fu introdotto nel 1983 con un prezzo più basso e maggiore affidabilità.
+- La linea Apple III fu dismessa nel 1984, rendendola uno dei principali prodotti meno riusciti di Apple.
+- La piattaforma SOS e le funzioni aziendali influenzarono i progetti successivi di Apple, ma non sostituì mai l'Apple II sul mercato.
+- Il sistema andò in vendita nel maggio 1980 dopo un processo di sviluppo ritardato.
+- Il prezzo iniziale era elevato per un personal computer e lo posizionava come sistema aziendale di fascia alta.
+- Apple posizionò l'Apple III affiancato all'Apple II invece che come sostituto diretto quando le vendite deluse.
+- L'Apple III usava SOS invece degli ambienti Integer e Applesoft BASIC familiari dall'Apple II.
+- Il case era progettato per impilarsi con monitor e unità esterne, riflettendo lo scopo orientato all'ufficio.
+- Nonostante il fallimento commerciale, l'Apple III è ricordato per il suo ambizioso insieme di funzioni aziendali e il lancio problematico.
+- Fonte: [Apple III](../REFERENCE.md#apple-iii) su Wikipedia.

@@ -5,6 +5,7 @@ This file summarizes the specification and working conventions for agents contri
 - `openspec/specs/multilingual-repository-layout/spec.md`
 - `openspec/specs/technical-documentation-translation/spec.md`
 - `openspec/specs/dai-reference-documentation/spec.md`
+- `openspec/specs/apple-documentation/spec.md`
 
 If this file and a spec disagree, the spec is authoritative. Changes to requirements should go through the OpenSpec propose/apply/archive workflow.
 
@@ -14,7 +15,9 @@ If this file and a spec disagree, the spec is authoritative. Changes to requirem
 - All existing English documentation and its supporting assets live under `en/`.
 - Language-neutral repository metadata stays at the repository root: `LICENSE`, `.gitignore`, `openspec/`, `AGENTS.md`, and the root `README.md`.
 - `it/` and `ia/` contain translated **Markdown only**. Do not copy or translate `.txt` files, source code, firmware, spreadsheets, images, binaries, or other non-Markdown resources from `en/`.
-- Every Markdown file under `en/` must have a counterpart at the same relative path in both `it/` and `ia/` (for example `en/cpu/65xx/6502.md` → `it/cpu/65xx/6502.md` and `ia/cpu/65xx/6502.md`).
+- Every Markdown file under `en/` must have a counterpart at the same relative path in both `it/` and `ia/` (for example `en/RetroCPU/65xx/6502.md` → `it/RetroCPU/65xx/6502.md` and `ia/RetroCPU/65xx/6502.md`).
+- Computer documentation lives under `RetroComputer/` and CPU documentation under `RetroCPU/` in each language tree; non-Markdown CPU templates live only under `en/RetroCPU/CPU_templates/`.
+- Apple documentation is organized under `RetroComputer/Apple/` with model folders `AppleI/`, `Apple2/`, and `AppleIII/` in each language tree.
 - Never modify or translate the English source files under `en/` as part of a translation change.
 
 ## README rules
@@ -26,7 +29,7 @@ If this file and a spec disagree, the spec is authoritative. Changes to requirem
   1. English (`en`)
   2. Italiano (`it`)
   3. Interlingua (`ia`)
-- Each language entry must link to the corresponding top-level directory (`en/`, `it/`, `ia/` from the repository root).
+- Each language entry must link to the corresponding top-level `README.md` (`en/README.md`, `it/README.md`, `ia/README.md` from the repository root).
 - After the language-selection section, the root README must reproduce the remaining content of `ia/README.md` (everything after the Interlingua language section), with relative link paths adjusted for the repository root.
 - The root README must **not** duplicate the language-selection section; the language section appears exactly once, immediately after the H1.
 - When `ia/README.md` changes, update `README.md` so it remains mirrored.
@@ -34,8 +37,8 @@ If this file and a spec disagree, the spec is authoritative. Changes to requirem
 ### Language READMEs
 
 - Each language directory has a localized `README.md` containing an index of content directories up to two levels beneath that language directory.
-- Every indexed entry must link to its target and include a summary of at most one line.
-- Index entries for non-translated resources absent from that language directory (for example `CPU_templates/`) must link to the corresponding path under `en/`.
+- Every indexed entry must link to a Markdown page (use the target directory's `README.md` when it has no dedicated page) and include a summary of at most one line. Markdown links must never target a directory directly.
+- Index entries for non-translated resources absent from that language directory (for example `RetroCPU/CPU_templates/`) must link to the corresponding `README.md` under `en/`.
 - If a language directory has no local content directories, its index has no entries and shows a localized empty-index message.
 - `en/README.md` preserves the English landing page and navigation links.
 
@@ -75,12 +78,13 @@ Follow Alexander Gode's grammar and IALA/IED vocabulary:
 - Prefer standard international vocabulary such as `computator`, `base de datos`, `rete`, `immagazinar`, `configurar`, `usator`, `systema`, `interfacie`, `implementar`, `expedir`.
 - Keep universal technical anglicisms without a settled equivalent unchanged (for example API, JSON, Docker, webhook).
 
-## DAI reference rules
+## Reference register rules
 
-- `en/computer_8bit/DAI/REFERENCE.md` is the canonical register of external sources used by the DAI documentation, with matching translated registers under `it/` and `ia/`.
+- `en/RetroComputer/DAI/REFERENCE.md` is the canonical register of external sources used by the DAI documentation, and `en/RetroComputer/Apple/REFERENCE.md` is the canonical register for the Apple documentation, with matching translated registers under `it/` and `ia/`.
 - Every reference entry uses an H2 heading followed by metadata bullets in this consistent order when present: `URL` (online sources), `Citation` (printed/offline sources), `Published`, `Accessed`, and `Used in`. Each entry must include at least one source locator (`URL` or `Citation`) and a `Used in` line with relative links to the documents using it. Optional descriptive bullets or lists may follow the metadata.
 - Keep metadata field names in English across all language versions so entries retain the same structure; translate headings, citations, descriptions, and list content.
 - Add new external sources to the reference register and cite the corresponding entry from the document that uses it.
+- Do not store downloaded copies of external articles in the repository; record their URLs, access dates, and usage in the corresponding `REFERENCE.md`.
 
 ## OpenSpec workflow
 
@@ -98,5 +102,5 @@ Before considering documentation changes complete:
 3. All relative links resolve when their English source target resolves; asset links point to `en/`; unresolved source links are preserved.
 4. Markdown structure, table dimensions, code fences, and inline-code spans match the English source.
 5. No translator notes or untranslated prose remain.
-6. Root `README.md` mirrors `ia/README.md` with a single language-selection section that links to top-level language directories.
+6. Root `README.md` mirrors `ia/README.md` with a single language-selection section that links to the top-level language `README.md` pages; no Markdown link targets a directory directly.
 7. `openspec validate <change-name> --strict --type change` and `openspec validate --specs` pass.

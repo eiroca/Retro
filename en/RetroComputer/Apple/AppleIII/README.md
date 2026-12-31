@@ -1,0 +1,23 @@
+# Apple ///
+
+- The **Apple III** is a business-oriented personal computer released by Apple Computer in 1980 as the intended successor to the Apple II.
+- It targeted business users with a full typewriter-style keyboard, uppercase and lowercase letters, cursor keys, a numeric keypad, and an 80-column display.
+- The machine used a MOS Technology 6502A processor running at about 2 MHz.
+- It shipped with 128 KB of RAM, expandable to 512 KB, and included a built-in 5.25-inch floppy disk drive.
+- Apple's Sophisticated Operating System (SOS) provided the native disk and file environment, with UCSD Pascal and CP/M available through add-on cards.
+- The Apple III supported a monochrome display and higher-resolution graphics modes for business and productivity software.
+- It introduced a real-time clock and support for external hard disks such as the ProFile.
+- Development was rushed to compete in the business market, and early units suffered from reliability and overheating problems.
+- The design had no cooling fan, and heat could loosen socketed chips; a later hardware revision addressed some of these faults.
+- A replacement program in 1981 exchanged affected early machines for revised boards.
+- Sales remained weak because of its high price, limited software, and competition from the IBM PC and other business computers.
+- A revised Apple III Plus was introduced in 1983 with a lower price and improved reliability.
+- The Apple III line was discontinued in 1984, making it one of Apple's least successful major computer products.
+- Its SOS platform and business features influenced later Apple designs, but it never replaced the Apple II in the market.
+- The system went on sale in May 1980 after a delayed development process.
+- Its initial price was high for a personal computer, positioning it as a premium business system.
+- Apple positioned the Apple III alongside the Apple II rather than as a direct replacement when sales disappointed.
+- The Apple III used SOS rather than the Integer and Applesoft BASIC environments familiar from the Apple II.
+- The case was designed to stack with monitors and external drives, reflecting its office-oriented purpose.
+- Despite its commercial failure, the Apple III is noted for its ambitious business feature set and troubled launch.
+- Source: [Apple III](../REFERENCE.md#apple-iii) on Wikipedia.
